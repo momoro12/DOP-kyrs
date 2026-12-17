@@ -1,0 +1,14 @@
+{
+  "name": "dop-kyrs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Учебный менеджер задач",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node demo.js"
+  }
+}
