@@ -70,3 +70,22 @@ Workflow использует официальные actions/checkout и actions
 Для проверки работы откройте [историю main](https://github.com/momoro12/DOP-kyrs/commits/main/),
 [pull request](https://github.com/momoro12/DOP-kyrs/pull/1)
 и [запуски Actions](https://github.com/momoro12/DOP-kyrs/actions).
+
+## Docker
+
+Для запуска в контейнере достаточно Docker. Из корня проекта выполните команды по очереди.
+
+```sh
+docker build -t dop-kyrs .
+docker run --rm dop-kyrs npm test
+docker run --rm dop-kyrs
+```
+
+Первая команда собирает образ на базе Node.js 24 Alpine. Вторая запускает
+восемь тестов, заменяя стандартную команду образа. Третья запускает
+демонстрацию через `npm start`. Ожидаемый итог — три задачи, одна выполнена,
+две остались. После вывода статистики программа завершается.
+Флаг `--rm` удаляет завершившийся контейнер, образ остаётся.
+
+В GitHub Actions откройте Tests → Docker. В журнале задания видны сборка
+образа, результаты тестов и вывод демонстрации.
