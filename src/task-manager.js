@@ -11,6 +11,19 @@ export class TaskManager {
     return { ...task };
   }
 
+  complete(id) {
+    const task = this.#tasks.find(task => task.id === id);
+    if (!task) throw new RangeError('Задача не найдена');
+    task.completed = true;
+    return { ...task };
+  }
+
+  stats() {
+    const total = this.#tasks.length;
+    const completed = this.#tasks.filter(task => task.completed).length;
+    return { total, completed, pending: total - completed };
+  }
+
   list() {
     return this.#tasks.map(task => ({ ...task }));
   }
